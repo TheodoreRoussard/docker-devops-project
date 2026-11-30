@@ -6,7 +6,37 @@ secrets
 .docker-auth
 .gh-auth
 
-# STUDENT-TASK(TD02): complete the context policy. Exclude GitHub metadata,
-# evidence/submission packs, local environments, caches, logs, backups and
-# tests that are not required by the runtime image. Prove the effective
-# context instead of treating this comment as evidence.
+# TD02 context policy: deny by default, allow only what the build reads.
+# Anything new (credential, dump, backup, notebook...) stays out until it is
+# deliberately allowed below. This excludes, among others: .github/ (GitHub
+# metadata), evidence/ (submission packs), tests/, .venv/ (local
+# environments), backups/, .idea/, scripts/, compose.yaml and nginx/.
+*
+
+# Runtime inputs read by the Dockerfile: dependency lock + supplied API files.
+!requirements.txt
+!wsgi.py
+!gunicorn.conf.py
+!app/
+
+# The allow rules re-include whole paths, so exclude again anything local,
+# secret or generated that could appear inside them. The last matching rule
+# wins, and "**/" is required because plain patterns only match at the root.
+**/.git
+**/.env
+**/.env.*
+**/secrets
+**/*.pem
+**/*.key
+**/.venv
+**/venv
+**/tests
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.log
+**/*.bak
+**/*.sqlite3
+**/.DS_Store
