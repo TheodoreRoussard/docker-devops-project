@@ -28,6 +28,23 @@ services:
       - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
     networks:
       - data
+    # TD05 hardening. PostgreSQL runs directly as its own user (uid 70, the
+    # owner of the data volume), so the entrypoint needs no root step
+    # (chown/gosu) and every capability can be dropped. Documented runtime
+    # exception: the named data volume stays writable; the root filesystem is
+    # read-only and only the socket/lock directory and /tmp are tmpfs.
+    user: "70:70"
+    read_only: true
+    tmpfs:
+      - /var/run/postgresql:uid=70,gid=70,mode=0775,size=1m
+      - /tmp:uid=70,gid=70,mode=1777,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # This Docker Desktop daemon defaults to seccomp=unconfined (docker info);
+      # request Docker's default syscall filter explicitly.
+      - seccomp=builtin
     healthcheck:
       # TCP on 127.0.0.1 only opens once first-start initialisation is done.
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
@@ -59,6 +76,21 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
     volumes:
       - postgres-secret:/run/secrets:ro
+    # TD05 hardening. Same non-root identity as the image (uid 10001, whose
+    # group 10001 is the only group allowed to read the password file).
+    # Read-only root: code in /app cannot be changed, even by root; Gunicorn
+    # only writes its worker heartbeat files in the /tmp tmpfs.
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=10001,gid=10001,mode=1770,size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # This Docker Desktop daemon defaults to seccomp=unconfined (docker info);
+      # request Docker's default syscall filter explicitly.
+      - seccomp=builtin
     networks:
       - edge
       - data
@@ -86,8 +118,6 @@ services:
           cpus: "0.5"
           memory: 256M
           pids: 100
-    # STUDENT-TASK(TD05): after reliable operation passes, prove the non-root,
-    # read-only, capability, privilege and temporary-filesystem controls.
 
   proxy:
     image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
@@ -98,6 +128,21 @@ services:
       - "127.0.0.1:${COURSE_HTTP_PORT:-8080}:8080"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    # TD05 hardening. Image user nginx (uid 101), listening on 8080 so no
+    # NET_BIND_SERVICE is needed. Read-only root; pid file and all nginx
+    # temporary paths point to the /tmp tmpfs (see nginx.conf). No secret
+    # mount: the proxy never needs the password.
+    user: "101:101"
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=1770,size=16m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # This Docker Desktop daemon defaults to seccomp=unconfined (docker info);
+      # request Docker's default syscall filter explicitly.
+      - seccomp=builtin
     networks:
       - edge
     depends_on:
@@ -118,7 +163,6 @@ services:
           cpus: "0.5"
           memory: 64M
           pids: 50
-    # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
 
 networks:
   # Proxy <-> API. Not internal: the proxy needs it to publish its port.
