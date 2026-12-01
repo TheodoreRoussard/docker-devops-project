@@ -1,54 +1,140 @@
 name: docker-delivery
 
-# This file is a valid YAML scaffold, not a deployable reference stack.
-# TD03 uses explicit docker-run definitions; TD04 completes this model.
+# Three-service model: only the proxy publishes a host port, on loopback.
+# DELIVERY_API_IMAGE comes from the non-secret release.env (TD2 digest):
+#   set -a; . ./release.env; set +a
+# The password value never appears here: both services read the file
+# /run/secrets/postgres_password.txt from the TD3 secret volume.
+
+x-labels: &course-labels
+  course.lab: TD04
+  course.environment: course-lab
+
 services:
   postgres:
     image: postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+    platform: linux/amd64
+    labels: *course-labels
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-delivery}
       POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
     volumes:
-      # Course-owned schema input. This is not the persistent data mount;
-      # students add that separate named volume in TD04.
+      # TD3 data: the existing database is reused, the init file only runs
+      # on an empty volume.
+      - pgdata:/var/lib/postgresql/data
+      - postgres-secret:/run/secrets:ro
+      # Course-owned schema input, narrow and read-only.
       - ./db/init/001-schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
-    # STUDENT-TASK(TD04): define the protected secret mount, persistent named
-    # volume, private data network, dependency-backed health check, restart
-    # behavior, shutdown budget and measurable resource controls. Retain the
-    # supplied narrow initialization mount and prove it from a new course volume.
+    networks:
+      - data
+    healthcheck:
+      # TCP on 127.0.0.1 only opens once first-start initialisation is done.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+          pids: 200
 
   delivery-api:
-    image: "${DELIVERY_API_IMAGE:?Set DELIVERY_API_IMAGE in .env}"
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP_VERSION: ${APP_VERSION:-0.1.0-dev}
-        GIT_SHA: ${GIT_SHA:-local}
+    # Released artifact only: no build section, so Compose can never replace
+    # the recorded digest with a local build.
+    image: "${DELIVERY_API_IMAGE:?Load release.env: set -a; . ./release.env; set +a}"
+    platform: linux/amd64
+    labels: *course-labels
     environment:
       APP_ENVIRONMENT: ${APP_ENVIRONMENT:-course-lab}
       DATABASE_HOST: postgres
       DATABASE_PORT: "5432"
       POSTGRES_DB: ${POSTGRES_DB:-delivery}
       POSTGRES_USER: ${POSTGRES_USER:-delivery}
-      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-    # STUDENT-TASK(TD04): add the secret, dependency readiness, edge/data
-    # networks, internal-only port contract, health check, restart behavior,
-    # shutdown budget and resource controls.
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password.txt
+    volumes:
+      - postgres-secret:/run/secrets:ro
+    networks:
+      - edge
+      - data
+    # Internal-only port contract: reachable by the proxy on the edge
+    # network, never published on the host.
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # Liveness (same probe as the image). Readiness is /readyz.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+      start_interval: 2s
+    restart: unless-stopped
+    # Gunicorn graceful_timeout is 25 s.
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 100
     # STUDENT-TASK(TD05): after reliable operation passes, prove the non-root,
     # read-only, capability, privilege and temporary-filesystem controls.
 
   proxy:
     image: nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+    platform: linux/amd64
+    labels: *course-labels
     ports:
+      # The only host publication of the stack, on loopback.
       - "127.0.0.1:${COURSE_HTTP_PORT:-8080}:8080"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-    # STUDENT-TASK(TD04): add API readiness dependency, the edge network,
-    # proxy health, restart behavior, shutdown budget and resource controls.
+    networks:
+      - edge
+    depends_on:
+      delivery-api:
+        condition: service_healthy
+    healthcheck:
+      # Proxy's own liveness (answered by nginx, no upstream call).
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/proxy-health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 64M
+          pids: 50
     # STUDENT-TASK(TD05): apply and test the proxy least-privilege controls.
 
-# STUDENT-TASK(TD04): declare isolated edge/data networks, the named database
-# volume and the file-backed Compose secret. The database and API must never
-# receive host port publications.
+networks:
+  # Proxy <-> API. Not internal: the proxy needs it to publish its port.
+  edge:
+    labels: *course-labels
+  # API <-> PostgreSQL. Internal: no route out, no host publication possible.
+  data:
+    internal: true
+    labels: *course-labels
+
+volumes:
+  # Created and labelled in TD3. External: Compose attaches them but never
+  # creates or deletes them (not even with "down --volumes").
+  pgdata:
+    name: docker-delivery_pgdata
+    external: true
+  postgres-secret:
+    name: docker-delivery_postgres-secret
+    external: true
