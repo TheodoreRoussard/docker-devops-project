@@ -1,0 +1,21 @@
+# Time-bounded scan exceptions for the CI release gate (HIGH/CRITICAL with a fix).
+# Each entry comes from the TD05 triage (evidence/TD05/TRIAGE.md): the fix is in
+# the Debian base, which is frozen by the course, and the package is not
+# exercised on the API request path. Every exception expires; after that date
+# the gate fails again until the base is rebuilt or the triage is renewed.
+vulnerabilities:
+  - id: CVE-2026-84782
+    statement: "OpenSSL loaded by Python _ssl but no TLS in the API; rebuild on next approved base (TD05 H1)"
+    expired_at: 2026-12-15
+  - id: CVE-2026-109518
+    statement: "apt never runs: read-only root, no root process, no route out (TD05 H3)"
+    expired_at: 2026-12-15
+  - id: CVE-2026-85091
+    statement: "zlib loaded, the API does not decompress client input (TD05 other HIGH)"
+    expired_at: 2026-12-15
+  - id: CVE-2026-124851
+    statement: "libzstd not on the request path (TD05 other HIGH)"
+    expired_at: 2026-12-15
+  - id: CVE-2026-103111
+    statement: "libpcre2 not loaded by the API (TD05 other HIGH)"
+    expired_at: 2026-12-15
