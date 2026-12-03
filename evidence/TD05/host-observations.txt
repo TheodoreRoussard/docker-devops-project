@@ -1,0 +1,11 @@
+# Host observations for the threat model — 2026-12-01T15:41:48Z
+docker: server 28.0.4 (linux/arm64), client 28.0.4
+engine: name=docker-desktop os=Docker Desktop kernel=6.10.14-linuxkit rootless=name=seccomp,profile=unconfined name=cgroupns 
+context: desktop-linux -> unix:///Users/toad/.docker/run/docker.sock
+socket: srwxr-xr-x@ toad staff (user socket of Docker Desktop)
+macOS user in docker group: 0 (Docker Desktop does not use a docker group)
+containers mounting docker.sock: 0
+published host ports (all running containers):
+docker-delivery-delivery-api-1: 8000/tcp
+docker-delivery-proxy-1: 127.0.0.1:8080->8080/tcp
+docker-delivery-postgres-1: 

@@ -1,0 +1,24 @@
+# regression.sh on the known-good stack — 2026-12-01T14:59:03Z
+PASS  healthz status ok
+PASS  readyz status ready
+PASS  API container exists
+PASS  API runs the release.env digest
+PASS  /version git_sha equals image revision
+PASS  proxy published on loopback only
+PASS  delivery-api has no host port binding
+PASS  postgres has no host port binding
+PASS  data network is internal
+PASS  postgres only on the data network
+PASS  TD3 item 2 still served by the API
+PASS: application, isolation, persistence and release identity
+exit=0
+
+# smoke.sh
+PASS: liveness, readiness, and release-identity checks succeeded
+exit=0
+
+# negative test: wrong expected marker must make regression.sh fail
+PASS  postgres only on the data network
+FAIL  TD3 item 2 still served by the API
+REGRESSION FAILED: 1 check(s)
+exit=1 (nonzero as expected)

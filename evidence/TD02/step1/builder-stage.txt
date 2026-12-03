@@ -1,0 +1,58 @@
+# Builder stage build — 2026-11-30T17:31:38Z
+# docker build --platform linux/amd64 --target builder -t delivery-api:td02-builder .
+#1 DONE 0.0s
+#2 DONE 1.4s
+#3 DONE 0.5s
+#4 DONE 0.0s
+#5 DONE 0.0s
+#7 DONE 0.0s
+#8 DONE 0.0s
+#9 DONE 0.0s
+Collecting blinker==1.9.0 (from -r requirements.txt (line 7))
+  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Collecting click==8.4.2 (from -r requirements.txt (line 11))
+  Downloading click-8.4.2-py3-none-any.whl (119 kB)
+Collecting flask==3.1.2 (from -r requirements.txt (line 15))
+  Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+Collecting gunicorn==23.0.0 (from -r requirements.txt (line 19))
+  Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 23))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting jinja2==3.1.6 (from -r requirements.txt (line 27))
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting markupsafe==3.0.3 (from -r requirements.txt (line 31))
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting packaging==26.3 (from -r requirements.txt (line 125))
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Collecting psycopg==3.2.9 (from -r requirements.txt (line 129))
+  Downloading psycopg-3.2.9-py3-none-any.whl (202 kB)
+Collecting psycopg-binary==3.2.9 (from -r requirements.txt (line 133))
+  Downloading psycopg_binary-3.2.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.4 MB)
+Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 200))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting werkzeug==3.1.8 (from -r requirements.txt (line 204))
+  Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+Successfully installed blinker-1.9.0 click-8.4.2 flask-3.1.2 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 packaging-26.3 psycopg-3.2.9 psycopg-binary-3.2.9 typing-extensions-4.16.0 werkzeug-3.1.8
+#10 DONE 6.4s
+#11 naming to docker.io/library/delivery-api:td02-builder done
+#11 DONE 0.1s
+
+# pip list inside /opt/venv
+Package           Version
+----------------- -------
+blinker           1.9.0
+click             8.4.2
+Flask             3.1.2
+gunicorn          23.0.0
+itsdangerous      2.2.0
+Jinja2            3.1.6
+MarkupSafe        3.0.3
+packaging         26.3
+pip               25.0.1
+psycopg           3.2.9
+psycopg-binary    3.2.9
+typing_extensions 4.16.0
+Werkzeug          3.1.8
+
+# pip check (missing or incompatible dependencies)
+No broken requirements found.

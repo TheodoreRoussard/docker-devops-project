@@ -1,0 +1,23 @@
+Unable to find image 'aquasec/trivy:0.73.0@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f' locally
+docker.io/aquasec/trivy@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f: Pulling from aquasec/trivy
+55afa1ecc21d: Pulling fs layer
+7e7f7bac057d: Pulling fs layer
+ea86c971983e: Pulling fs layer
+5777cb54a463: Pulling fs layer
+5777cb54a463: Waiting
+55afa1ecc21d: Verifying Checksum
+55afa1ecc21d: Download complete
+55afa1ecc21d: Pull complete
+7e7f7bac057d: Download complete
+5777cb54a463: Verifying Checksum
+5777cb54a463: Download complete
+7e7f7bac057d: Pull complete
+ea86c971983e: Download complete
+ea86c971983e: Pull complete
+5777cb54a463: Pull complete
+Digest: sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f
+Status: Downloaded newer image for aquasec/trivy@sha256:4bbf3824d974b70f27631005e2e6194d4d8fbd6e72c4a9e04cf521e25c5cb07f
+2026-12-01T15:42:10Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2026-12-01T15:42:11Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-01T15:42:11Z	INFO	Detected OS	family="debian" version="13.7"
+2026-12-01T15:42:11Z	INFO	Number of language-specific files	num=1

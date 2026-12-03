@@ -1,0 +1,54 @@
+# Full build — 2026-11-30T21:21:25Z
+# git status at build time:
+#    M .dockerignore
+#    M Dockerfile
+#   ?? .idea/
+# docker build --platform linux/amd64 --progress=plain --build-arg APP_VERSION=0.1.0-dev --build-arg GIT_SHA=d8e4f1ba952e2f0010ec279f4e06804ada584e5d --build-arg SOURCE_URL=https://github.com/TheodoreRoussard/project_starter -t delivery-api:0.1.0-dev .
+#1 DONE 0.0s
+#2 DONE 0.8s
+#3 CACHED
+#4 DONE 0.7s
+#5 DONE 0.0s
+#6 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#6 CACHED
+#7 DONE 0.0s
+#8 [builder 2/4] WORKDIR /build
+#8 CACHED
+#9 [builder 3/4] COPY requirements.txt ./
+#9 CACHED
+#10 [builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin/pip install --require-hashes --no-deps --only-binary=:all:       --requirement requirements.txt
+#10 CACHED
+#11 [runtime 2/7] RUN groupadd --system --gid 10001 app  && useradd --system --uid 10001 --gid 10001 --no-create-home       --home-dir /nonexistent --shell /usr/sbin/nologin app
+#11 DONE 0.3s
+#12 [runtime 3/7] WORKDIR /app
+#12 DONE 0.0s
+#13 [runtime 4/7] COPY --from=builder /opt/venv /opt/venv
+#13 DONE 0.1s
+#14 [runtime 5/7] COPY app/ ./app/
+#14 DONE 0.0s
+#15 [runtime 6/7] COPY wsgi.py gunicorn.conf.py ./
+#15 DONE 0.0s
+#16 [runtime 7/7] RUN chmod -R u=rwX,go=rX /app
+#16 DONE 0.2s
+#17 writing image sha256:30817b2ced1a64c6641144a49b5361e77e0561e41c767ad31ce68372b25b66bf
+#17 writing image sha256:30817b2ced1a64c6641144a49b5361e77e0561e41c767ad31ce68372b25b66bf done
+#17 naming to docker.io/library/delivery-api:0.1.0-dev done
+#17 DONE 0.2s
+# exit code: 0
+
+# image size:
+delivery-api:0.1.0-dev  151MB  30817b2ced1a
+
+# Layer sizes of the runtime image (docker history, newest first, our layers only):
+0B	CMD ["gunicorn" "--config" "/app/gunicorn.co…
+0B	HEALTHCHECK &{["CMD" "python" "-c" "import u…
+0B	STOPSIGNAL SIGTERM
+0B	EXPOSE map[8000/tcp:{}]
+0B	USER 10001:10001
+9.95kB	RUN |3 APP_VERSION=0.1.0-dev GIT_SHA=d8e4f1b…
+1.11kB	COPY wsgi.py gunicorn.conf.py ./ # buildkit
+8.83kB	COPY app/ ./app/ # buildkit
+31.7MB	COPY /opt/venv /opt/venv # buildkit
+0B	WORKDIR /app
+4.31kB	RUN |3 APP_VERSION=0.1.0-dev GIT_SHA=d8e4f1b…
+0B	ENV PATH=/opt/venv/bin:/usr/local/bin:/usr/l…

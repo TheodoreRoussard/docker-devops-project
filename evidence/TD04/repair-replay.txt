@@ -1,0 +1,47 @@
+# TD04 step 4 — repair and replay — 2026-12-01T15:03:12Z
+== Changed line (nginx/nginx.conf:39) and diff against known-good
+39:            set $api_upstream http://delivery-api:8000;
+git diff vs HEAD for nginx/nginx.conf: none (identical to known-good 06c4061)
+
+config: valid
+ Container docker-delivery-proxy-1  Waiting
+ Container docker-delivery-proxy-1  Healthy
+
+repaired at: 2026-12-01T15:03:18Z
+200
+{"application":"delivery-api","status":"ok"}
+
+{"dependency":"postgres","status":"ready"}
+
+{"application":"delivery-api","environment":"course-lab","git_sha":"349fab97cd4997be6a1544714252641c3080eb92","version":"0.2.0"}
+
+127.0.0.1:8080
+
+== Only the proxy was recreated
+proxy:        f8949b78927e -> 207a087337b0
+delivery-api: cea9caf4186d -> cea9caf4186d
+postgres:     320814d4eac3 -> 320814d4eac3
+
+== smoke.sh
+PASS: liveness, readiness, and release-identity checks succeeded
+exit=0
+
+== regression.sh
+PASS  healthz status ok
+PASS  readyz status ready
+PASS  API container exists
+PASS  API runs the release.env digest
+PASS  /version git_sha equals image revision
+PASS  proxy published on loopback only
+PASS  delivery-api has no host port binding
+PASS  postgres has no host port binding
+PASS  data network is internal
+PASS  postgres only on the data network
+PASS  TD3 item 2 still served by the API
+PASS: application, isolation, persistence and release identity
+exit=0
+
+== Proxy log after repair
+proxy-1  | 172.21.0.1 [2026-12-01T15:03:19+00:00] "GET /readyz HTTP/1.1" 200 request_id=906fec1233b1aceba5e3a27b336fb378 upstream=172.21.0.2:8000 upstream_status=200 upstream_time=0.043
+proxy-1  | 172.21.0.1 [2026-12-01T15:03:19+00:00] "GET /version HTTP/1.1" 200 request_id=70b0e6c40ab1f56c100fd04eccb5ba19 upstream=172.21.0.2:8000 upstream_status=200 upstream_time=0.001
+proxy-1  | 172.21.0.1 [2026-12-01T15:03:20+00:00] "GET /api/items/2 HTTP/1.1" 200 request_id=90ef6e29c892c258742cbf3fa18d47a4 upstream=172.21.0.2:8000 upstream_status=200 upstream_time=0.056

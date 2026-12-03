@@ -1,0 +1,5 @@
+# Source identity — 2026-11-30T21:52:32Z
+git rev-parse HEAD: 349fab97cd4997be6a1544714252641c3080eb92
+git log -1: 349fab9 TD2 Step 1, image definition, build context policy in Dockerfile
+git status --short (untracked .idea/ is not in the build context):
+?? .idea/

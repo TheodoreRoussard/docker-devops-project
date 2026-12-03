@@ -1,0 +1,11 @@
+REPOSITORY                    TAG             DIGEST                                                                    IMAGE ID       CREATED         SIZE
+alpine                        3.22            sha256:5291449c3df73caf6ed85e649dec1b9e818b39a5d8c871e97afc13e9cd5e8fa8   e09dd31eab4f   6 weeks ago     8.54MB
+postgres                      16-alpine       sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777   7e7dbab8d3b4   3 months ago    288MB
+nginxinc/nginx-unprivileged   <none>          sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705   7312fa985957   5 months ago    54MB
+hello-world                   latest          sha256:5e23090353324d887c48ad5e5c56d294eab81588df9605b07d1afe895f9cc8f8   eb84fdc6f2a3   7 months ago    5.2kB
+mysql                         latest          sha256:146682692a3aa409eae7b7dc6a30f637c6cb49b6ca901c2cd160becc81127d3b   ccc8e7cf9efa   21 months ago   814MB
+ubuntu                        latest          sha256:f9d633ff6640178c2d0525017174a688e2c1aef28f0a0130b26bd5554491f0da   a50ab9f16797   2 years ago     69.2MB
+debian                        unstable-slim   sha256:bd97e8f2c40a1961d0dc9e9496917f9aa1a1c0e835f521dfd7ebdebfbe44d075   dd6f3cee3a69   2 years ago     104MB
+debian                        latest          sha256:4482958b4461ff7d9fabc24b3a9ab1e9a2c85ece07b2db1840c7cbc01d053e90   8138bbd6ac4e   2 years ago     139MB
+warpdotdev/warp               0.0.23          sha256:4a98aa53701d7a3a97369c26fbef0a582a6d99f5ac8ab2cda5c17a5aae44fbf3   499fa48260b8   2 years ago     8.08MB
+image present: sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201

@@ -1,0 +1,29 @@
+# Runtime checks — 2026-11-30T21:21:50Z
+# docker run -d --name td02-api --platform linux/amd64 -e POSTGRES_PASSWORD=<dummy, not a real secret> delivery-api:0.1.0-dev   (no -p: no host port)
+container started
+
+# id (process identity):
+uid=10001(app) gid=10001(app) groups=10001(app)
+
+# PID 1 command line:
+/opt/venv/bin/python /opt/venv/bin/gunicorn --config /app/gunicorn.conf.py wsgi:application 
+
+# Host port publications (expected: none):
+(end)
+
+# GET /healthz and /version from inside the container:
+/healthz 200 {"application":"delivery-api","status":"ok"}
+/version 200 {"application":"delivery-api","environment":"course-lab","git_sha":"d8e4f1ba952e2f0010ec279f4e06804ada584e5d","version":"0.1.0-dev"}
+
+# Write attempt on application code as UID 10001 (expected: denied):
+PermissionError: [Errno 13] Permission denied: '/app/wsgi.py'
+
+# Startup logs:
+[2026-11-30 21:21:51 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-11-30 21:21:51 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-11-30 21:21:51 +0000] [1] [INFO] Using worker: sync
+{"timestamp":"2026-11-30T21:21:51.235948+00:00","level":"INFO","service":"delivery-api","logger":"gunicorn.lifecycle","event":"gunicorn_ready","pid":1}
+[2026-11-30 21:21:51 +0000] [12] [INFO] Booting worker with pid: 12
+[2026-11-30 21:21:51 +0000] [13] [INFO] Booting worker with pid: 13
+{"timestamp":"2026-11-30T21:21:51.672400+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"18802369-c16b-4588-92a0-8ee00c2d5c5d","method":"GET","path":"/healthz","status":200,"duration_ms":0.23}
+{"timestamp":"2026-11-30T21:21:52.482660+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"779c84da-7b37-4a6c-aa3c-b38aa7d0e0e7","method":"GET","path":"/healthz","status":200,"duration_ms":0.27}

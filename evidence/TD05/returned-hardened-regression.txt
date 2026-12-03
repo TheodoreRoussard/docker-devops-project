@@ -1,0 +1,12 @@
+PASS  healthz status ok
+PASS  readyz status ready
+PASS  API container exists
+PASS  API runs the release.env digest
+PASS  /version git_sha equals image revision
+PASS  proxy published on loopback only
+PASS  delivery-api has no host port binding
+PASS  postgres has no host port binding
+PASS  data network is internal
+PASS  postgres only on the data network
+PASS  TD3 item 2 still served by the API
+PASS: application, isolation, persistence and release identity

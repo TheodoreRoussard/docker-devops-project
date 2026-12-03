@@ -1,0 +1,12 @@
+### labelled TD01 objects before cleanup
+CONTAINER ID   IMAGE                                     COMMAND                  CREATED          STATUS          PORTS                      NAMES
+60373b3a0c39   nginxinc/nginx-unprivileged:1.29-alpine   "/docker-entrypoint.…"   43 minutes ago   Up 43 minutes   127.0.0.1:8080->8080/tcp   td01-web
+### stop + rm
+td01-web
+td01-web
+### td01-web after cleanup
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+### image still present
+present: sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201
+### port 8080 listeners
+lsof exit code: 1

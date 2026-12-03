@@ -1,0 +1,6 @@
+touch: cannot touch '/app/td05-denied': Read-only file system
+exit_code=1
+--- control: is it ownership or the read-only mount?
+/app owner/mode: root:root drwxr-xr-x  (root may write a root-owned 755 dir on a writable fs)
+/app mount: / ro,relatime,lowerdir=/var/lib/docker/o
+/tmp write as uid 10001 (allowed tmpfs): ok

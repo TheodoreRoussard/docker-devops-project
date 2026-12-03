@@ -1,0 +1,25 @@
+2026-12-03T18:32:54Z rollback start from=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:49f169aae309bc8cd44bd0ddf208833a0058e9c9a1c7a57027aba4017126caa5 to=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+ Container docker-delivery-delivery-api-1  Recreate
+ Container docker-delivery-delivery-api-1  Recreated
+ Container docker-delivery-delivery-api-1  Starting
+ Container docker-delivery-delivery-api-1  Started
+ Container docker-delivery-delivery-api-1  Waiting
+ Container docker-delivery-delivery-api-1  Healthy
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS  healthz status ok
+PASS  readyz status ready
+PASS  API runs the image under test
+PASS  /version git_sha equals the image revision
+PASS  /version git_sha equals EXPECTED_GIT_SHA
+PASS  proxy published on loopback only
+PASS  delivery-api has no host port binding
+PASS  postgres has no host port binding
+PASS  data network is internal
+PASS  TD3 item 2 still served
+PASS  POST /api/items creates an item
+PASS  GET /api/items/8 returns it
+PASS  API container replaced (new ID)
+PASS  replaced API still runs the image under test
+PASS  item 8 survives the API replacement
+PASS: application, isolation, release identity, CRUD and persistence
+2026-12-03T18:33:09Z rollback success current=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1 previous=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:49f169aae309bc8cd44bd0ddf208833a0058e9c9a1c7a57027aba4017126caa5 revision=349fab97cd4997be6a1544714252641c3080eb92

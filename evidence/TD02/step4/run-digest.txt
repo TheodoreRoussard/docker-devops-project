@@ -1,0 +1,53 @@
+# Run by registry digest — 2026-12-01T12:55:05Z
+release.env: DELIVERY_API_IMAGE=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+started td02-api from ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+health=healthy after ~7s
+container image reference: ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+container image ID:        sha256:7c0c427b9ee044d8061a6023245f458a8735ae2ec2d707d9da4b1428a3de1539
+NAMES      STATUS                   PORTS
+td02-api   Up 6 seconds (healthy)   127.0.0.1:8080->8000/tcp
+user: uid=10001(app) gid=10001(app) groups=10001(app)
+
+== GET /healthz
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Tue, 01 Dec 2026 12:55:12 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 45
+X-Request-ID: 94fcc6a2-636a-49da-8002-798966ae536b
+
+{"application":"delivery-api","status":"ok"}
+
+[curl total time: 0.014102s]
+
+== GET /version
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Tue, 01 Dec 2026 12:55:12 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 129
+X-Request-ID: 02c59adb-f3fa-4aa7-9281-f9580a0b96f6
+
+{"application":"delivery-api","environment":"course-lab","git_sha":"349fab97cd4997be6a1544714252641c3080eb92","version":"0.2.0"}
+
+[curl total time: 0.003179s]
+
+== GET /readyz
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: gunicorn
+Date: Tue, 01 Dec 2026 12:55:22 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 47
+X-Request-ID: 651e5621-658a-4389-a3a3-daf4fb882829
+
+{"dependency":"postgres","status":"not_ready"}
+
+[curl total time: 10.022751s]
+
+recorded SHA (git):            349fab97cd4997be6a1544714252641c3080eb92
+digest image revision label:   349fab97cd4997be6a1544714252641c3080eb92
+digest-run /version git_sha:   349fab97cd4997be6a1544714252641c3080eb92
+MATCH (all three)

@@ -1,0 +1,11 @@
+# Decoy test — files planted inside the allowed app/ directory:
+#   app/.env  app/__pycache__/decoy.cpython-312.pyc  app/tests/test_decoy.py  app/debug.log
+# Expected: none of them reaches the build context.
+./app
+./app/__init__.py
+./app/config.py
+./app/database.py
+./app/logging_config.py
+./gunicorn.conf.py
+./requirements.txt
+./wsgi.py

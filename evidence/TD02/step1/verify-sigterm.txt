@@ -1,0 +1,12 @@
+# SIGTERM test — 2026-11-30T21:22:16Z
+# docker stop --time 30 td02-api
+stop duration: 0.26 s
+exit code: 0  OOMKilled: false
+
+# Shutdown logs:
+[2026-11-30 21:22:16 +0000] [1] [INFO] Handling signal: term
+[2026-11-30 21:22:16 +0000] [12] [INFO] Worker exiting (pid: 12)
+[2026-11-30 21:22:16 +0000] [13] [INFO] Worker exiting (pid: 13)
+{"timestamp":"2026-11-30T21:22:16.769375+00:00","level":"INFO","service":"delivery-api","logger":"gunicorn.lifecycle","event":"worker_exited","pid":12}
+{"timestamp":"2026-11-30T21:22:16.769670+00:00","level":"INFO","service":"delivery-api","logger":"gunicorn.lifecycle","event":"worker_exited","pid":13}
+[2026-11-30 21:22:16 +0000] [1] [INFO] Shutting down: Master

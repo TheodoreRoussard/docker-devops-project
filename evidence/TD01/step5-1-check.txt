@@ -1,0 +1,49 @@
+### expected image reference
+nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+### container image reference
+nginxinc/nginx-unprivileged:1.29-alpine@sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705
+### expected image ID
+sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201
+### container image ID
+sha256:7312fa98595737958df41e20f21a2880dd9775f455c6bf76e638024dc755d201
+### curl
+HTTP/1.1 200 OK
+Server: nginx/1.29.8
+Date: Mon, 02 Nov 2026 16:26:18 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Tue, 07 Apr 2026 12:09:53 GMT
+Connection: keep-alive
+ETag: "69d4f411-380"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+curl exit code: 0
+
+

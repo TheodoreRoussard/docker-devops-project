@@ -1,0 +1,53 @@
+# TD03 live checkpoint (final) — 2026-12-01T14:41:16Z
+
+== C1 Host port bindings (each should be absent)
+postgres:     {}
+delivery-api: {}
+host test 127.0.0.1:5432 (other project's container now stopped): curl: (7) Failed to connect to 127.0.0.1 port 5432 after 0 ms: Could not connect to server
+host test 127.0.0.1:8000: curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+
+== C2 Service-name DNS and /readyz from a peer on td03-private
+td03-private internal=true members: postgres(172.20.0.2/16) delivery-api(172.20.0.3/16)
+172.20.0.2        postgres  postgres
+172.20.0.3        delivery-api  delivery-api
+{"dependency":"postgres","status":"ready"}
+  -> HTTP 200
+peer outside the network: curl: (28) Resolving timed out after 5005 milliseconds
+
+== C3 Markers: step 3 values vs now (containers replaced again after the engine restart)
+before (step 3): SQL row:  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+before (step 3): API item: {"created_at":"Tue, 01 Dec 2026 13:46:34 GMT","id":2,"name":"td03-api-marker-20261201T134634Z"}
+now  SQL row:  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+now  API item: {"created_at":"Tue, 01 Dec 2026 13:46:34 GMT","id":2,"name":"td03-api-marker-20261201T134634Z"}
+restored copy (step 4):
+  restored records:
+    1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+    2 | td03-api-marker-20261201T134634Z | 2026-12-01 13:46:34.58514+00
+    items count: 2
+
+== C4 Backup checksum and archive listing
+backups/td03.dump: OK
+  216; 1259 16386 TABLE public items delivery
+  215; 1259 16385 SEQUENCE public items_id_seq delivery
+  3456; 0 0 SEQUENCE OWNED BY public items_id_seq delivery
+  3301; 2604 16389 DEFAULT public items id delivery
+  3449; 0 16386 TABLE DATA public items delivery
+  3457; 0 0 SEQUENCE SET public items_id_seq delivery
+  3304; 2606 16392 CONSTRAINT public items items_pkey delivery
+
+== C5 Working PostgreSQL untouched by the restore test (step 4 evidence)
+same container and start time: fdd591a5777b
+working records unchanged, items count 2
+working postgres: 127.0.0.1:5432 - accepting connections
+restore objects left: containers=0 volumes=0
+
+== C6 OBSERVATIONS.md has separate claims
+80:Private reachability: postgres and delivery-api are the only members of td03-private (internal bridge), a peer on
+83:Persistence: the same SQL row and API item are read back after both containers were removed and recreated with new
+85:Recovery: the dump is checked (non-empty, listed, SHA-256 verified before use) and restored in 0.17s into a separate
+87:Limit: this backup only proves the recovery of the records captured at dump time. Rows written after the dump are not
+
+== C7 Secret and dump out of Git and evidence
+tracked under secrets/ or backups/: 0
+password value in evidence/, scripts/, release.env: no
+dump files in evidence/: 0

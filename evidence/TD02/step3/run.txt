@@ -1,0 +1,17 @@
+# Run td02-api — 2026-12-01T12:30:00Z
+image: delivery-api:349fab97cd4997be6a1544714252641c3080eb92
+NAMES      STATUS                    PORTS
+td02-api   Up 12 seconds (healthy)   127.0.0.1:8080->8000/tcp
+
+docker port:
+8000/tcp -> 127.0.0.1:8080
+
+user:
+uid=10001(app) gid=10001(app) groups=10001(app)
+
+labels:
+{"course.environment":"course-lab","course.lab":"TD02","org.opencontainers.image.revision":"349fab97cd4997be6a1544714252641c3080eb92","org.opencontainers.image.source":"https://github.com/TheodoreRoussard/project_starter","org.opencontainers.image.version":"0.2.0"}
+# Loopback-only check
+127.0.0.1:8080 -> 200
+LAN address:8080 -> 000
+(connection refused: not published on the LAN)

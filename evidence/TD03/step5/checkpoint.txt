@@ -1,0 +1,26 @@
+# TD03 live checkpoint — 2026-12-01T13:47:21Z
+== Host port bindings
+{}
+{}
+== DNS + /readyz from a private peer
+postgres -> 172.20.0.2        postgres  postgres
+delivery-api -> 172.20.0.3        delivery-api  delivery-api
+{"dependency":"postgres","status":"ready"}
+ HTTP 200
+== Markers still present in the working database
+1 | td03-sql-marker-20261201T134634Z
+2 | td03-api-marker-20261201T134634Z
+== Backup checksum and listing
+backups/td03.dump: OK
+pg_restore --list entries: 7
+== TD03 objects
+delivery-api  Up 44 seconds (healthy)  ports=[]
+postgres  Up 46 seconds (healthy)  ports=[]
+docker-delivery_pgdata
+docker-delivery_postgres-secret
+td03-private
+== Secrets and backups out of Git and evidence
+git status (secrets, backups): !! backups/ !! secrets/
+tracked files under secrets/ or backups/: 0
+password value in evidence/, scripts/, release.env: no
+dump files in evidence/: 0

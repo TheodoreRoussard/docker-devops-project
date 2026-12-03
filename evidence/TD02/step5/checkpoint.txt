@@ -1,0 +1,78 @@
+# TD02 live checkpoint — 2026-12-01T13:03:07Z
+HEAD: cd18fac53f7b05c284c6a3e2a6b1c1490e6667dc (TD2 Step 5: record GHCR digest of the tested API image in release.env)
+
+== C1 Source: Dockerfile and .dockerignore
+TD02 markers: Dockerfile:0 .dockerignore:0
+pinned base:  ARG PYTHON_IMAGE=python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+FROM lines:   FROM ${PYTHON_IMAGE} AS builder|FROM ${PYTHON_IMAGE} AS runtime
+locked install: pip install --require-hashes --no-deps --only-binary=:all:
+runtime user: USER 10001:10001
+committed Dockerfile == working copy: yes
+
+== C2 Effective build context (throwaway build: COPY . then list)
+files in context: 8
+  /ctx/app
+  /ctx/app/__init__.py
+  /ctx/app/config.py
+  /ctx/app/database.py
+  /ctx/app/logging_config.py
+  /ctx/gunicorn.conf.py
+  /ctx/requirements.txt
+  /ctx/wsgi.py
+forbidden entries (.git .env secrets evidence tests .venv backups .idea __pycache__): 0
+
+== C3 Image inspect vs intended definition
+User=10001:10001
+revision=349fab97cd4997be6a1544714252641c3080eb92
+source=https://github.com/TheodoreRoussard/project_starter
+version=0.2.0
+ExposedPorts={"8000/tcp":{}}
+Healthcheck={"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":15000000000,"Retries":3}
+Cmd=["gunicorn","--config","/app/gunicorn.conf.py","wsgi:application"]
+revision == HEAD: NO
+
+== C4 Saved HTTP results (status code + JSON)
+-- step3/http-status.txt
+/healthz  200  (0.006997s)
+/version  200  (0.005508s)
+/readyz   503  (3.094694s)
+/version SHA: 349fab97cd4997be6a1544714252641c3080eb92
+MATCH
+-- step4/run-digest.txt
+== GET /healthz
+HTTP/1.1 200 OK
+{"application":"delivery-api","status":"ok"}
+== GET /version
+HTTP/1.1 200 OK
+{"application":"delivery-api","environment":"course-lab","git_sha":"349fab97cd4997be6a1544714252641c3080eb92","version":"0.2.0"}
+== GET /readyz
+HTTP/1.1 503 SERVICE UNAVAILABLE
+{"dependency":"postgres","status":"not_ready"}
+MATCH (all three)
+
+== C5 td02-api removed
+containers named td02-api: 0
+containers labelled course.lab=TD02: 0
+
+== C6 release.env and registry digest
+release.env: DELIVERY_API_IMAGE=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+release.env committed: cd18fac TD2 Step 5: record GHCR digest of the tested API image in release.env
+local RepoDigests: ["ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1"]
+
+== C3b Why revision != HEAD is expected
+HEAD is cd18fac; files changed since 349fab97cd4997be6a1544714252641c3080eb92:
+   release.env | 1 +
+   1 file changed, 1 insertion(+)
+release.env in build context: 0
+rebuild from the current tree with the same build args (GIT_SHA=349fab97cd4997be6a1544714252641c3080eb92, APP_VERSION=0.2.0):
+  image ID: sha256:7c0c427b9ee044d8061a6023245f458a8735ae2ec2d707d9da4b1428a3de1539
+tested image ID:  sha256:7c0c427b9ee044d8061a6023245f458a8735ae2ec2d707d9da4b1428a3de1539
+(temporary tag removed)
+
+== C6b Registry still serves the digest of release.env (fresh temporary login)
+Login Succeeded
+Name:      ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+MediaType: application/vnd.docker.distribution.manifest.v2+json
+Digest:    sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+rmdir: /var/folders/g_/g243fnqd3p3dkwsgbhtphd280000gn/T/tmp.cnrJvIXkEl: Directory not empty
+note: the leftover temp folder only held buildx metadata (no config.json, no auth); it was removed with rm -rf after the check.

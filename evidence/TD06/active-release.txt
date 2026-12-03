@@ -1,0 +1,1 @@
+active_image=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:49f169aae309bc8cd44bd0ddf208833a0058e9c9a1c7a57027aba4017126caa5

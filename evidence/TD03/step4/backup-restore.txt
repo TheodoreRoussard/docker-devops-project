@@ -1,0 +1,50 @@
+# TD03 step 4 — backup and restore on disposable data — 2026-12-01T13:47:06Z
+working postgres: fdd591a5777b started 2026-12-01T13:46:36.333591136Z
+original records:
+  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+  2 | td03-api-marker-20261201T134634Z | 2026-12-01 13:46:34.58514+00
+  items count: 2
+
+== 1. pg_dump (custom format) into ignored backups/
+pg_dump exit=0
+-rw------- 2749 bytes backups/td03.dump
+.gitignore:9:/backups/	backups/td03.dump
+
+== 2. Archive checks (no restore into the working database)
+test -s: non-empty
+pg_restore --list:
+  216; 1259 16386 TABLE public items delivery
+  215; 1259 16385 SEQUENCE public items_id_seq delivery
+  3456; 0 0 SEQUENCE OWNED BY public items_id_seq delivery
+  3301; 2604 16389 DEFAULT public items id delivery
+  3449; 0 16386 TABLE DATA public items delivery
+  3457; 0 0 SEQUENCE SET public items_id_seq delivery
+  3304; 2606 16392 CONSTRAINT public items items_pkey delivery
+88437a2555aeecb56d430358b9920626673f722b33f75038e8b3d51eec653b5f  backups/td03.dump
+
+== 3. Separate restore target: new labelled volume, no network, no host port
+127.0.0.1:5432 - accepting connections
+td03-restore: network=none PortBindings={} volume=td03-restore-pgdata
+items table in the fresh target before restore: absent
+
+== 4. Verify the checksum, then restore (timed)
+backups/td03.dump: OK
+pg_restore exit=0  elapsed=0.17s
+
+== 5. Compare restored records with the originals
+restored records:
+  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+  2 | td03-api-marker-20261201T134634Z | 2026-12-01 13:46:34.58514+00
+  items count: 2
+restored == original: MATCH
+
+== 6. Working database untouched
+same container and start time: fdd591a5777b
+working records unchanged, items count 2
+working postgres: 127.0.0.1:5432 - accepting connections
+
+== 7. Remove only the disposable restore container and volume (checks passed)
+removed container td03-restore
+removed volume td03-restore-pgdata
+TD03 volumes left: docker-delivery_pgdata docker-delivery_postgres-secret
+dump kept: -rw------- 2749 bytes backups/td03.dump

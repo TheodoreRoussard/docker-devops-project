@@ -1,0 +1,18 @@
+[2026-12-01 12:29:48 +0000] [1] [INFO] Starting gunicorn 23.0.0
+[2026-12-01 12:29:48 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-01 12:29:48 +0000] [1] [INFO] Using worker: sync
+{"timestamp":"2026-12-01T12:29:48.593858+00:00","level":"INFO","service":"delivery-api","logger":"gunicorn.lifecycle","event":"gunicorn_ready","pid":1}
+[2026-12-01 12:29:48 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-01 12:29:48 +0000] [8] [INFO] Booting worker with pid: 8
+{"timestamp":"2026-12-01T12:29:53.572536+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"510ae7b4-754c-4674-88d4-88c3a7eb09d6","method":"GET","path":"/healthz","status":200,"duration_ms":0.37}
+{"timestamp":"2026-12-01T12:30:19.496541+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"81842cc8-c462-4079-886f-8b929c9018fc","method":"GET","path":"/healthz","status":200,"duration_ms":0.12}
+{"timestamp":"2026-12-01T12:30:19.531303+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"097cb010-8e52-4ceb-a5f5-02195350efa0","method":"GET","path":"/version","status":200,"duration_ms":0.25}
+{"timestamp":"2026-12-01T12:30:24.013577+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"fc97f388-73ac-49c3-8363-3c8979384623","method":"GET","path":"/healthz","status":200,"duration_ms":0.09}
+{"timestamp":"2026-12-01T12:30:29.579217+00:00","level":"WARNING","service":"delivery-api","logger":"app","message":"readiness_failed","event":"readiness_failed","dependency":"postgres"}
+{"timestamp":"2026-12-01T12:30:29.579862+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"580fd75e-8a25-404a-855e-488c94ef3f7c","method":"GET","path":"/readyz","status":503,"duration_ms":10029.35}
+{"timestamp":"2026-12-01T12:30:29.598752+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"961b4a05-71d9-419f-9f8d-fdefc6f7919c","method":"GET","path":"/healthz","status":200,"duration_ms":0.11}
+{"timestamp":"2026-12-01T12:30:29.621374+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"576f28a1-c511-4b6c-8f98-37d35a57db7c","method":"GET","path":"/version","status":200,"duration_ms":0.2}
+{"timestamp":"2026-12-01T12:30:32.731497+00:00","level":"WARNING","service":"delivery-api","logger":"app","message":"readiness_failed","event":"readiness_failed","dependency":"postgres"}
+{"timestamp":"2026-12-01T12:30:32.732457+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"dfcbfe2a-5dd0-45ba-8b11-232d0bc855d3","method":"GET","path":"/readyz","status":503,"duration_ms":3089.0}
+{"timestamp":"2026-12-01T12:30:32.781163+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"90caa1b2-4dae-4a36-aa59-69d81d8e0f79","method":"GET","path":"/version","status":200,"duration_ms":0.19}
+{"timestamp":"2026-12-01T12:30:54.436997+00:00","level":"INFO","service":"delivery-api","logger":"app","message":"request_complete","event":"request_complete","request_id":"eb5b7bd0-7cf0-4992-be45-0dbe7293d84e","method":"GET","path":"/healthz","status":200,"duration_ms":0.08}

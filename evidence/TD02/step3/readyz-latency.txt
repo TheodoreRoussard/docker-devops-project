@@ -1,0 +1,11 @@
+# /readyz latency diagnosis — 2026-12-01T12:36:31Z
+server-side durations of /readyz requests (logs.txt, request_complete):
+"timestamp":"2026-12-01T12:30:29.579862+00:00"	"status":503	"duration_ms":10029.35
+"timestamp":"2026-12-01T12:30:32.732457+00:00"	"status":503	"duration_ms":3089.0
+
+container resolver:
+nameserver 192.168.65.7
+
+direct name lookup of the database host 'postgres' from inside the container:
+gaierror [Errno -2] Name or service not known
+lookup took 0.04s

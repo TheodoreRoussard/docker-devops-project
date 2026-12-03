@@ -1,0 +1,16 @@
+PASS  healthz status ok
+PASS  readyz status ready
+PASS  API runs the image under test
+PASS  /version git_sha equals the image revision
+PASS  /version git_sha equals EXPECTED_GIT_SHA
+PASS  proxy published on loopback only
+PASS  delivery-api has no host port binding
+PASS  postgres has no host port binding
+PASS  data network is internal
+PASS  TD3 item 2 still served
+PASS  POST /api/items creates an item
+PASS  GET /api/items/9 returns it
+PASS  API container replaced (new ID)
+PASS  replaced API still runs the image under test
+PASS  item 9 survives the API replacement
+PASS: application, isolation, release identity, CRUD and persistence

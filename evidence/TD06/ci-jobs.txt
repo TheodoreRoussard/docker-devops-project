@@ -1,0 +1,4 @@
+job validate: success
+job build-publish: success
+job supply-chain: success
+job release-candidate: success

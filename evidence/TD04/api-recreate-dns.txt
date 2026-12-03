@@ -1,0 +1,10 @@
+# Extra check: proxy follows a recreated API without restart — 2026-12-01T15:03:27Z
+before: api=cea9caf4186d ip=172.20.0.3 172.21.0.2  proxy=207a087337b0
+ Container docker-delivery-delivery-api-1  Healthy
+after:  api=b4f48c1d9bf0 ip=172.20.0.3 172.21.0.2  proxy=207a087337b0
+GET /readyz via proxy -> 200
+GET /readyz via proxy -> 200
+GET /readyz via proxy -> 200
+upstream=172.21.0.2:8000 upstream_status=200
+PASS: application, isolation, persistence and release identity
+note: the new API container got the same IPs (172.20.0.3 / 172.21.0.2), so this shows the proxy keeps working after an API recreation, but it does not prove the DNS re-resolution itself (the address did not change).

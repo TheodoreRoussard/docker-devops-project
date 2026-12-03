@@ -1,0 +1,9 @@
+# TD04 live checkpoint — 2026-12-01T15:04:19Z
+config --quiet: OK
+incident-proxy-logs.txt: non-empty
+OBSERVATIONS.md: non-empty
+proxy port: 127.0.0.1:8080
+services: postgres delivery-api proxy
+API digest: ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+PASS: application, isolation, persistence and release identity
+password in evidence/TD04 or compose.yaml: 0

@@ -1,0 +1,22 @@
+# Tampered-hash test — 2026-11-30T17:32:03Z
+# Copy of the context in a scratch folder; both flask hashes replaced by zeros:
+flask==3.1.2 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000
+# Expected: the builder stage FAILS.
+ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+    flask==3.1.2 from https://files.pythonhosted.org/packages/ec/f9/7f9263c5695f4bd0023734af91bedb2ff8209e8de6ead162f35d8dc762fd/flask-3.1.2-py3-none-any.whl (from -r requirements.txt (line 15)):
+        Expected sha256 0000000000000000000000000000000000000000000000000000000000000000
+        Expected     or 0000000000000000000000000000000000000000000000000000000000000000
+             Got        ca1d8112ec8a6158cc29ea4858963350011b5c846a414cdb7a954aa9e967d03c
+
+#10 ERROR: process "/bin/sh -c python -m venv /opt/venv  && /opt/venv/bin/pip install --require-hashes --no-deps --only-binary=:all:       --requirement requirements.txt" did not complete successfully: exit code: 1
+--
+5.047 ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+5.047     flask==3.1.2 from https://files.pythonhosted.org/packages/ec/f9/7f9263c5695f4bd0023734af91bedb2ff8209e8de6ead162f35d8dc762fd/flask-3.1.2-py3-none-any.whl (from -r requirements.txt (line 15)):
+5.047         Expected sha256 0000000000000000000000000000000000000000000000000000000000000000
+5.047         Expected     or 0000000000000000000000000000000000000000000000000000000000000000
+5.047              Got        ca1d8112ec8a6158cc29ea4858963350011b5c846a414cdb7a954aa9e967d03c
+5.047 
+------
+# docker build exit code: 1

@@ -1,0 +1,12 @@
+# TD05 live checkpoint — 2026-12-01T15:47:53Z
+running API == scanned digest
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: application, isolation, persistence and release identity
+PASS: runtime contract (exposure, file secret, resources, hardening)
+API and proxy: read-only root, CapDrop ALL
+API uid 10001
+API can read the password file
+touch: cannot touch '/app/td05-checkpoint-denied': Read-only file system
+evidence/TD05/sbom.cdx.json: OK
+evidence/TD05/vulnerabilities.json: OK
+PASS: allowed behavior, denied write and saved scan checks agree

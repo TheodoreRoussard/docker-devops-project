@@ -1,0 +1,5 @@
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+secret file: not present

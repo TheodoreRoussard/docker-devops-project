@@ -1,0 +1,13 @@
+diff --git a/nginx/nginx.conf b/nginx/nginx.conf
+index d66c4b7..9fcf2ac 100644
+--- a/nginx/nginx.conf
++++ b/nginx/nginx.conf
+@@ -36,7 +36,7 @@ http {
+         }
+ 
+         location / {
+-            set $api_upstream http://delivery-api:8000;
++            set $api_upstream http://delivery-api:8001;
+             proxy_pass $api_upstream;
+ 
+             # Bounded timeouts: fail fast if the API cannot be reached,

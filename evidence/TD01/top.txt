@@ -1,0 +1,10 @@
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+statd               764                 742                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               807                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               808                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               809                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               810                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               811                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               812                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               813                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;
+statd               814                 764                 0                   08:41               ?                   00:00:00            /run/rosetta/rosetta /usr/sbin/nginx nginx -g daemon off;

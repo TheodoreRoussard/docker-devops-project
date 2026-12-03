@@ -1,0 +1,46 @@
+# TD04 step 3 — diagnosis before any repair — 2026-12-01T15:02:51Z
+
+== 1. Same request again from the host (is it stable?)
+GET /healthz -> 502 in 0.005894s
+GET /healthz -> 502 in 0.003823s
+GET /healthz -> 502 in 0.003331s
+
+== 2. API checked internally, inside its own container (no proxy)
+/healthz 200 {"application":"delivery-api","status":"ok"}
+
+/readyz 200 {"dependency":"postgres","status":"ready"}
+
+/version 200 {"application":"delivery-api","environment":"course-lab","git_sha":"349fab97cd4997be6a1544714252641c3080eb92","version":"0.2.0"}
+
+
+== 3. PostgreSQL readiness
+127.0.0.1:5432 - accepting connections
+
+== 4. From the proxy container: DNS and the two candidate ports
+172.21.0.2        delivery-api  delivery-api
+proxy -> delivery-api:8000/healthz : {"application":"delivery-api","status":"ok"}
+ (exit 0)
+proxy -> delivery-api:8001/healthz : wget: can't connect to remote host (172.21.0.2): Connection refused
+ (exit 1)
+
+== 5. Which port does the API really listen on?
+image ExposedPorts: {"8000/tcp":{}}
+gunicorn bind: bind = "0.0.0.0:8000"
+compose expose: ['8000']
+
+== 6. Proxy service state vs its 502
+proxy health=healthy (probe /proxy-health is answered by nginx itself)
+
+== 7. Effective proxy configuration vs known-good revision 06c4061
+39:            set $api_upstream http://delivery-api:8001;
+39:            set $api_upstream http://delivery-api:8000;
+
+== 8. API logs during the incident: did any request reach it?
+request_complete lines since incident start: 4
+   2 "path":"/healthz","status":200
+   1 "path":"/readyz","status":200
+   1 "path":"/version","status":200
+
+== 8b. Match by request_id: proxy 502 requests vs API logs
+proxy 502 request_ids: 4
+of these found in API logs: 0  (the 4 API lines above are my internal checks and the Docker health probe)

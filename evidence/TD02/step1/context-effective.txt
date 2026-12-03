@@ -1,0 +1,12 @@
+# Effective build context (.dockerignore applied) — 2026-11-30T17:18:44Z
+# Host: arm64, target platform: linux/amd64
+#3 transferring context: 1.07kB done
+#4 transferring context: 26.39kB done
+./app
+./app/__init__.py
+./app/config.py
+./app/database.py
+./app/logging_config.py
+./gunicorn.conf.py
+./requirements.txt
+./wsgi.py

@@ -1,0 +1,7 @@
+# TD03 step 2 — bash scripts/td03-run.sh — 2026-12-01T13:45:36Z
+127.0.0.1:5432 - accepting connections
+NAMES          STATUS                   PORTS
+delivery-api   Up 6 seconds (healthy)   
+postgres       Up 9 seconds (healthy)   
+bash scripts/td03-run.sh  0,28s user 0,27s system 5% cpu 9,337 total
+exit=0

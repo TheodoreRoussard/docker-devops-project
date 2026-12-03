@@ -1,0 +1,48 @@
+# TD03 step 3 — persistence across container replacement — 2026-12-01T13:46:34Z
+
+== Insert one synthetic row with SQL
+inserted id=1 name=td03-sql-marker-20261201T134634Z
+INSERT 0 1
+
+== Create one synthetic item through the API (POST from a private peer)
+{"created_at":"Tue, 01 Dec 2026 13:46:34 GMT","id":2,"name":"td03-api-marker-20261201T134634Z"}
+
+HTTP 201
+returned item ID: 2
+
+== BEFORE replacement
+container IDs: postgres=3415b9200f7f delivery-api=db2f5dfa8ac5
+started at:    postgres=2026-12-01T13:45:36.530658011Z delivery-api=2026-12-01T13:45:39.144710388Z
+SQL row:  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+API item: {"created_at":"Tue, 01 Dec 2026 13:46:34 GMT","id":2,"name":"td03-api-marker-20261201T134634Z"}
+items count: 2
+
+== Remove only the labelled TD03 service containers (volumes kept)
+delivery-api  TD03
+postgres  TD03
+removed delivery-api
+removed postgres
+TD03 containers left: 0
+volumes still present: docker-delivery_pgdata docker-delivery_postgres-secret
+
+== Re-run the saved definition
+127.0.0.1:5432 - accepting connections
+NAMES          STATUS                   PORTS
+delivery-api   Up 6 seconds (healthy)   
+postgres       Up 7 seconds (healthy)   
+
+== AFTER replacement
+container IDs: postgres=fdd591a5777b delivery-api=9aa0477ccbd4
+started at:    postgres=2026-12-01T13:46:36.333591136Z delivery-api=2026-12-01T13:46:37.79406597Z
+SQL row:  1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+API item: {"created_at":"Tue, 01 Dec 2026 13:46:34 GMT","id":2,"name":"td03-api-marker-20261201T134634Z"}
+items count: 2
+
+== Comparison
+SQL row: SAME
+API item: SAME
+items count: SAME
+container IDs: NEW (containers really replaced)
+postgres logs after restart (no re-initialisation expected):
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-01 13:46:36.637 UTC [1] LOG:  database system is ready to accept connections

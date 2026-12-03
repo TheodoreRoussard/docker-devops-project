@@ -1,0 +1,30 @@
+# GHCR publish attempt — 2026-12-01T12:43:19Z
+local image:     delivery-api:349fab97cd4997be6a1544714252641c3080eb92
+registry target: ghcr.io/theodoreroussard/project_starter/delivery-api:349fab97cd4997be6a1544714252641c3080eb92
+token source: gh CLI OAuth token, passed on stdin only (never as an argument or file)
+token scopes (gh auth status): Token scopes: 'admin:public_key', 'gist', 'read:org', 'repo', 'workflow'
+
+== docker login ghcr.io
+Login Succeeded
+exit=0
+
+== docker tag + push
+tagged
+The push refers to repository [ghcr.io/theodoreroussard/project_starter/delivery-api]
+c4cb933d8b97: Preparing
+35d3db0e152c: Preparing
+f7a90703ac63: Preparing
+e9f8db16c35e: Preparing
+2e1ee36908bf: Preparing
+302bde4cd40b: Preparing
+c321a426ca69: Preparing
+b54011271bdb: Preparing
+7ca599ccfc97: Preparing
+a6dc765193a5: Preparing
+302bde4cd40b: Waiting
+7ca599ccfc97: Waiting
+a6dc765193a5: Waiting
+c321a426ca69: Waiting
+b54011271bdb: Waiting
+denied: permission_denied: The token provided does not match expected scopes.
+exit=1

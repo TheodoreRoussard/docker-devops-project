@@ -1,0 +1,25 @@
+# Cache comparison — status of each Dockerfile step
+
+== build-first.txt
+[builder 1/4] FROM docker.io/library/python:3.12-slim@sha256   CACHED
+[builder 2/4] WORKDIR /build                                   CACHED
+[builder 3/4] COPY requirements.txt ./                         CACHED
+[builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin   CACHED
+[runtime 2/7] RUN groupadd --system --gid 10001 app  && user   DONE
+[runtime 3/7] WORKDIR /app                                     DONE
+[runtime 4/7] COPY --from=builder /opt/venv /opt/venv          DONE
+[runtime 5/7] COPY app/ ./app/                                 DONE
+[runtime 6/7] COPY wsgi.py gunicorn.conf.py ./                 DONE
+[runtime 7/7] RUN chmod -R u=rwX,go=rX /app                    DONE
+
+== build-second.txt
+[builder 2/4] WORKDIR /build                                   CACHED
+[builder 3/4] COPY requirements.txt ./                         CACHED
+[builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin   CACHED
+[runtime 1/7] FROM docker.io/library/python:3.12-slim@sha256   DONE
+[runtime 2/7] RUN groupadd --system --gid 10001 app  && user   CACHED
+[runtime 3/7] WORKDIR /app                                     CACHED
+[runtime 4/7] COPY --from=builder /opt/venv /opt/venv          CACHED
+[runtime 5/7] COPY app/ ./app/                                 CACHED
+[runtime 6/7] COPY wsgi.py gunicorn.conf.py ./                 CACHED
+[runtime 7/7] RUN chmod -R u=rwX,go=rX /app                    CACHED

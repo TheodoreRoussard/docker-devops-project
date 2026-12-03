@@ -1,0 +1,9 @@
+# Image identity — delivery-api:349fab97cd4997be6a1544714252641c3080eb92
+User        = 10001:10001
+version     = 0.2.0
+source      = https://github.com/TheodoreRoussard/project_starter
+revision    = 349fab97cd4997be6a1544714252641c3080eb92
+Healthcheck = {"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":15000000000,"Retries":3}
+
+recorded source SHA = 349fab97cd4997be6a1544714252641c3080eb92
+MATCH: revision label = recorded source SHA

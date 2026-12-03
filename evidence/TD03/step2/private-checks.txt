@@ -1,0 +1,81 @@
+# TD03 step 2 — private connectivity checks — 2026-12-01T13:45:58Z
+
+== Host port bindings (must be absent)
+postgres PortBindings={}  Ports={}  docker port: []
+delivery-api PortBindings={}  Ports={}  docker port: []
+
+== Network membership
+td03-private internal=true
+  member: postgres 172.20.0.2/16
+  member: delivery-api 172.20.0.3/16
+postgres networks: td03-private 
+delivery-api networks: td03-private 
+
+== Images and limits
+postgres image=postgres:16-alpine@sha256:1a66d744c1b459e13b05a8fca341da84cb63383e99ce262210efee5a319d4551
+  memory=536870912 memory-swap=536870912 nanocpus=1000000000 pids-limit=200 restart=no user=
+delivery-api image=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+  memory=268435456 memory-swap=268435456 nanocpus=500000000 pids-limit=100 restart=no user=10001:10001
+
+== Mounts
+postgres:
+  volume docker-delivery_pgdata -> /var/lib/postgresql/data rw=true
+  bind /host_mnt<project>/db/init/001-schema.sql -> /docker-entrypoint-initdb.d/001-schema.sql rw=false
+  volume docker-delivery_postgres-secret -> /run/secrets rw=false
+delivery-api:
+  volume docker-delivery_postgres-secret -> /run/secrets rw=false
+
+== Password handling: only the file path is in the configuration
+postgres: POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password.txt
+delivery-api: POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password.txt
+
+== Schema initialised from the supplied file on the new volume
+LOG:  database system is ready to accept connections
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/001-schema.sql
+CREATE TABLE
+LOG:  database system is ready to accept connections
+table items: items
+
+== Service-name DNS from the API container
+postgres -> 172.20.0.2
+
+== /readyz from a temporary peer on td03-private (curl image)
+Unable to find image 'curlimages/curl:8.15.0@sha256:5c90bb3277539ba8a9b4a81b683a7685bd5d27cd1d48aa934fc84a202a3b99f6' locally
+docker.io/curlimages/curl@sha256:5c90bb3277539ba8a9b4a81b683a7685bd5d27cd1d48aa934fc84a202a3b99f6: Pulling from curlimages/curl
+9824c27679d3: Pulling fs layer
+cb1ae706b42e: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+bd9ddc54bea9: Verifying Checksum
+bd9ddc54bea9: Download complete
+9824c27679d3: Verifying Checksum
+9824c27679d3: Download complete
+9824c27679d3: Pull complete
+cb1ae706b42e: Verifying Checksum
+cb1ae706b42e: Download complete
+cb1ae706b42e: Pull complete
+bd9ddc54bea9: Pull complete
+Digest: sha256:5c90bb3277539ba8a9b4a81b683a7685bd5d27cd1d48aa934fc84a202a3b99f6
+Status: Downloaded newer image for curlimages/curl@sha256:5c90bb3277539ba8a9b4a81b683a7685bd5d27cd1d48aa934fc84a202a3b99f6
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Tue, 01 Dec 2026 13:46:03 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 43
+X-Request-ID: 78ec3f63-00fa-4f38-aff3-13152b299a5f
+
+{"dependency":"postgres","status":"ready"}
+
+[time 0.117933s]
+
+== Same request from outside the private network (default bridge peer) — must fail
+curl: (28) Resolving timed out after 5004 milliseconds
+
+== From the host: no port to reach
+curl: (52) Empty reply from server
+curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Could not connect to server
+
+== Who answered on 127.0.0.1:5432 above? (not TD03)
+rust_project-postgres-1  labels course.lab=  0.0.0.0:5432->5432/tcp
+-> another project's container (rust_project-postgres-1, no TD03 label) publishes 5432; it was not touched.
+-> the TD03 postgres container has PortBindings={} (above), so the host test on 5432 cannot prove anything here.

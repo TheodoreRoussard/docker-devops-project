@@ -1,0 +1,31 @@
+# TD06 step 2 — local checks before push — 2026-12-01T16:27:01Z
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: /Users/toad/ESILV/Containerization technologies/project_starter/.venv/bin/python -m pip install --upgrade pip
+bash -n: OK
+compileall: OK
+.........                                                                [100%]
+9 passed in 0.05s
+compose config (.env.example): OK
+POLICY PASS: compose, Dockerfile and markers meet the delivery rules
+REJECTED  deliberate violation: postgres published on the host
+REJECTED  deliberate violation: proxy published on 0.0.0.0
+REJECTED  deliberate violation: API root writable
+REJECTED  deliberate violation: Docker socket mounted
+REJECTED  deliberate violation: password as a value
+SELF-TEST PASS: every deliberate violation was rejected
+git diff --check: OK
+
+== Real-file violation: a copy of compose.yaml where postgres publishes 5432
+POLICY VIOLATION: postgres publishes a host port (only the proxy may)
+policy exit on the violated file: 1
+
+== Local dry run of the CI release gate on P (same frozen base as any candidate)
+Total: 8 (HIGH: 8, CRITICAL: 0)
+│ apt                     │ CVE-2026-109518 │ HIGH     │ fixed  │ 3.0.3                       │ 3.0.4                            │ apt: apt: Remote code execution via hard link reuse during   │
+│ libpcre2-8-0            │ CVE-2026-103111 │          │        │ 10.46-1~deb13u2             │ 10.46-1~deb13u3                  │ pcre2: pcre2: Out-of-bounds write via crafted regular        │
+│ libssl3t64              │ CVE-2026-84782  │          │        │ 3.5.7-1~deb13u2             │ 3.5.7-1~deb13u3                  │ openssl: compat-openssl: openssl: Information disclosure via │
+│ libzstd1                │ CVE-2026-124851 │          │        │ 1.5.7+dfsg-1                │ 1.5.7+dfsg-1+deb13u1             │ zstd: Zstandard Information Disclosure via Uninitialized     │
+│ openssl                 │ CVE-2026-84782  │          │        │ 3.5.7-1~deb13u2             │ 3.5.7-1~deb13u3                  │ openssl: compat-openssl: openssl: Information disclosure via │
+│ zlib1g                  │ CVE-2026-85091  │          │        │ 1:1.3.dfsg+really1.3.1-1+b1 │ 1:1.3.dfsg+really1.3.1-1+deb13u1 │ zlib: zlib: Heap buffer overflow in gz_vacate() allows       │
+gate WITHOUT exceptions: exit 1
+gate WITH dated exceptions: exit 0

@@ -1,0 +1,11 @@
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: application, isolation, release identity, CRUD and persistence
+PASS  postgres data volume is the only writable persistent mount
+PASS: runtime contract (exposure, file secret, resources, hardening)
+release.env: OK
+sbom.cdx.json: OK
+vulnerabilities.json: OK
+scan-policy.txt: OK
+scanner-log.txt: OK
+decision=APPROVED
+PASS: active rollback target and recorded CI/release checks agree

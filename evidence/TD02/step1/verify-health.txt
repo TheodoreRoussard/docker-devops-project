@@ -1,0 +1,6 @@
+# Health status — 2026-11-30T21:22:07Z
+td02-api  Up 17 seconds (healthy)
+
+# Last health probes (docker inspect .State.Health):
+21:21:55  exit=0
+

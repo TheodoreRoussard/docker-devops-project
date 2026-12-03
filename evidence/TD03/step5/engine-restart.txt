@@ -1,0 +1,28 @@
+# Docker engine was stopped before the checkpoint — 2026-12-01T14:40:52Z
+Docker Desktop was not running (daemon socket unreachable); I started it with open -a Docker.
+engine: server 28.0.4, client 28.0.4  (versions.env expects 29.7.2)
+
+== State after the engine restart
+delivery-api  Exited (255) 17 seconds ago  restart=TD03
+postgres  Exited (255) 17 seconds ago  restart=TD03
+postgres restart policy: no
+delivery-api restart policy: no
+
+== Other project's container on host port 5432 (asked to stop it)
+rust_project-postgres-1: exited (exit 255), restart policy=no, ports={"5432/tcp":[{"HostIp":"","HostPort":"5432"}]}
+host listeners on 5432: 0
+
+== Restart the TD03 services with the saved definition
+127.0.0.1:5432 - accepting connections
+NAMES          STATUS                   PORTS
+delivery-api   Up 6 seconds (healthy)   
+postgres       Up 8 seconds (healthy)   
+
+== Markers after an unclean engine stop (exit 255) and new containers
+1 | td03-sql-marker-20261201T134634Z | 2026-12-01 13:46:34.275031+00
+2 | td03-api-marker-20261201T134634Z | 2026-12-01 13:46:34.58514+00
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+LOG:  database system was interrupted; last known up at 2026-12-01 13:51:40 UTC
+LOG:  database system was not properly shut down; automatic recovery in progress
+LOG:  redo done at 0/1989798 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+LOG:  database system is ready to accept connections

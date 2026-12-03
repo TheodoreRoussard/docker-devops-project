@@ -1,0 +1,3 @@
+PASS: liveness, readiness, and release-identity checks succeeded
+POST /api/items through the proxy: {"created_at":"Tue, 01 Dec 2026 15:45:51 GMT","id":4,"name":"td05-hardened-write-check"}
+ HTTP 201

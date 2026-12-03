@@ -1,0 +1,35 @@
+# Image configuration — docker image inspect delivery-api:0.1.0-dev
+
+Labels (OCI):
+  version  = 0.1.0-dev
+  source   = https://github.com/TheodoreRoussard/project_starter
+  revision = d8e4f1ba952e2f0010ec279f4e06804ada584e5d
+User         = 10001:10001
+ExposedPorts = {"8000/tcp":{}}
+StopSignal   = SIGTERM
+Cmd          = ["gunicorn","--config","/app/gunicorn.conf.py","wsgi:application"]
+Entrypoint   = null
+Healthcheck  = {"Test":["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":15000000000,"Retries":3}
+Env          = ["PATH=/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305","PYTHON_VERSION=3.12.14","PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a","PYTHONDONTWRITEBYTECODE=1","PYTHONUNBUFFERED=1","APP_VERSION=0.1.0-dev","GIT_SHA=d8e4f1ba952e2f0010ec279f4e06804ada584e5d"]
+Platform     = linux/amd64
+
+# Content of /app (owner, group, permissions):
+/app:
+total 16
+drwxr-xr-x 1 0 0 4096 Nov 30 17:18 app
+-rw-r--r-- 1 0 0 1056 Sep 27 22:00 gunicorn.conf.py
+-rw-r--r-- 1 0 0   56 Sep 27 22:00 wsgi.py
+
+/app/app:
+total 16
+-rw-r--r-- 1 0 0 3607 Sep 27 22:00 __init__.py
+-rw-r--r-- 1 0 0 1920 Sep 27 22:00 config.py
+-rw-r--r-- 1 0 0 2058 Sep 27 22:00 database.py
+-rw-r--r-- 1 0 0 1248 Sep 27 22:00 logging_config.py
+
+# Files that must NOT be in the runtime image:
+absent   /build
+absent   /app/requirements.txt
+absent   /app/tests
+absent   /app/.env
+absent   /app/evidence

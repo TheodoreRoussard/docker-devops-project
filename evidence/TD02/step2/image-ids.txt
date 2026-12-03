@@ -1,0 +1,2 @@
+image ID after first build:  sha256:7c0c427b9ee044d8061a6023245f458a8735ae2ec2d707d9da4b1428a3de1539
+image ID after second build: sha256:7c0c427b9ee044d8061a6023245f458a8735ae2ec2d707d9da4b1428a3de1539

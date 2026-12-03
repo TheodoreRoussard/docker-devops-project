@@ -1,0 +1,29 @@
+# TD05 step 5 — definition replay — 2026-12-01T15:46:03Z
+known-good SHA: 06c4061488c6db2a0c602ecb6b6b0394a8afa908
+HEAD is now at 06c4061 td4: define Compose stack
+known-good config: valid
+== up known-good
+ Container docker-delivery-delivery-api-1  Healthy
+ Container docker-delivery-postgres-1  Healthy
+ Container docker-delivery-proxy-1  Healthy
+PASS: liveness, readiness, and release-identity checks succeeded
+known-good controls: api readonly=false capdrop=null
+verify_runtime_contract.sh on the known-good definition: exit=1, 11 FAIL (expected: it has no TD05 hardening)
+FAIL  delivery-api drops ALL capabilities
+FAIL  delivery-api sets no-new-privileges
+FAIL  delivery-api PID 1 runs under a seccomp filter
+FAIL  proxy drops ALL capabilities
+FAIL  proxy sets no-new-privileges
+FAIL  proxy PID 1 runs under a seccomp filter
+== back to the hardened definition
+ Container docker-delivery-delivery-api-1  Healthy
+ Container docker-delivery-postgres-1  Healthy
+ Container docker-delivery-proxy-1  Healthy
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: application, isolation, persistence and release identity
+PASS: runtime contract (exposure, file secret, resources, hardening)
+worktree removed
+== definition difference known-good -> hardened
+ compose.yaml     | 50 +++++++++++++++++++++++++++++++++++++++++++++++---
+ nginx/nginx.conf |  8 ++++++++
+ 2 files changed, 55 insertions(+), 3 deletions(-)

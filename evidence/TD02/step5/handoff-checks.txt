@@ -1,0 +1,48 @@
+# Step 5 hand-off checks — 2026-12-01T12:43:48Z
+
+== Source checks
+TD02 task markers left in Dockerfile/.dockerignore: .dockerignore:0 Dockerfile:0
+pinned base: ARG PYTHON_IMAGE=python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+locked install: pip install --require-hashes --no-deps --only-binary=:all: 
+runtime user: USER 10001:10001
+
+== Identity: image revision vs /version
+recorded SHA (git):   349fab97cd4997be6a1544714252641c3080eb92
+image revision label: 349fab97cd4997be6a1544714252641c3080eb92
+/version git_sha:     349fab97cd4997be6a1544714252641c3080eb92
+MATCH (all three)
+digest-run /version: not run, Step 4 is BLOCKED (no registry digest)
+
+== Remove only the labelled temporary container
+td02-api  Up 14 minutes (healthy)  labels=TD02
+stopped
+[2026-12-01 12:43:48 +0000] [1] [INFO] Handling signal: term
+[2026-12-01 12:43:48 +0000] [1] [INFO] Shutting down: Master
+exit code: 0
+removed td02-api
+containers left with label course.lab=TD02: 0
+
+== Kept artifacts
+delivery-api:349fab97cd4997be6a1544714252641c3080eb92  7c0c427b9ee0  151MB
+delivery-api:0.1.0-dev  30817b2ced1a  151MB
+delivery-api:td02-builder  008ef99125c5  151MB
+ghcr.io/theodoreroussard/project_starter/delivery-api:349fab97cd4997be6a1544714252641c3080eb92  7c0c427b9ee0  (local tag only, push denied)
+release.env: absent (not created: no observed registry digest)
+
+# Step 5 rerun after the Step 4 registry pass — 2026-12-01T12:55:32Z
+== Remove only the labelled temporary container (digest run)
+td02-api  Up 26 seconds (healthy)  image=ghcr.io/theodoreroussard/project_starter/delivery-api
+stopped
+[2026-12-01 12:55:32 +0000] [1] [INFO] Handling signal: term
+[2026-12-01 12:55:32 +0000] [1] [INFO] Shutting down: Master
+exit code: 0
+removed td02-api
+containers left with label course.lab=TD02: 0
+
+== Kept artifacts
+ghcr.io/theodoreroussard/project_starter/delivery-api:349fab97cd4997be6a1544714252641c3080eb92  7c0c427b9ee0  sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+delivery-api:349fab97cd4997be6a1544714252641c3080eb92  7c0c427b9ee0  <none>
+delivery-api:0.1.0-dev  30817b2ced1a  <none>
+delivery-api:td02-builder  008ef99125c5  <none>
+release.env: DELIVERY_API_IMAGE=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+git check-ignore release.env: not ignored (can be committed)

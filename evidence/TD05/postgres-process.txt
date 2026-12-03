@@ -1,0 +1,11 @@
+USER                PID                 PPID                COMMAND
+70                  16902               16879               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+70                  16932               16902               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+70                  16933               16902               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+70                  16935               16902               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+70                  16936               16902               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+70                  16937               16902               /run/rosetta/rosetta /usr/local/bin/postgres postgres
+CapEff:	0000000000000000
+NoNewPrivs:	1
+data volume: writable
+touch: /usr/td05: Read-only file system
