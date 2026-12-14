@@ -70,7 +70,7 @@ this exact digest by my partner (TD6 flow); see the deployment section below.
 Evidence: APPROVAL.md, deploy-denied.txt, deploy.txt, after-smoke.txt, after-regression.txt, runtime-contract.txt,
 live-journal.txt
 Approval: my partner (not the deployer) reviewed the files and filled APPROVAL.md on my computer: decision=APPROVED
-for exactly the candidate digest, source_sha 277b2373..., the run URL and previous=P. His decided_at_utc is written
+for exactly the candidate digest, source_sha 277b2373..., the run URL and previous=P. The reviewer's decided_at_utc is written
 "2026-12-14-21h54", which is local Paris time (20:54Z), not the requested UTC format; I did not edit the reviewer's record.
 Before deploying, grep -Fx found the exact candidate, source_sha and decision=APPROVED lines.
 First attempt (deploy-denied.txt, 20:56:28Z): GHCR refused the pull ("denied") because my read token had been
