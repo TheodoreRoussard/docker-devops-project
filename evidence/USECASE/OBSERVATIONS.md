@@ -45,3 +45,16 @@ Every object labelled course.lab=usecase-journal and the test image were removed
 5. Not yet released: the release of this commit goes through the TD6 flow (CI candidate, written approval of its
    exact digest by my partner, deploy.sh, smoke and regression). Until then the running API is still P.
 6. Integration images are linux/amd64 emulated on Apple silicon, like the rest of the course.
+
+--- CI release of the use case (scan gate) ---
+
+The first CI run of the use case (run 49377553235, 2026-12-14T19:51Z) built the candidate but the gate failed with
+exit 1: 8 fixed HIGH published after the TD05 triage, in the frozen Debian base (not in our code):
+- glibc CVE-2026-136270 (libc6, libc-bin 2.41-12+deb13u4, fixed in deb13u6): privilege escalation through AT_SECURE.
+  It needs a setuid program; no-new-privileges, the non-root uid 10001 and cap_drop ALL block that path.
+- OpenSSL CVE-2026-107494 and CVE-2026-124709 (openssl, libssl3t64, openssl-provider-legacy 3.5.7, fixed in 3.5.10):
+  QUIC denial of service. The API serves plain HTTP behind the proxy, with no TLS and no QUIC.
+Team decision: accept them, dated, in .trivyignore.yaml until 2026-12-31. The 5 TD05 exceptions, which expired on
+2026-12-15, were renewed to the same date so the gate stays replayable during review. Residual risk: these packages
+stay vulnerable in the image until the base is rebuilt on a newer python:3.12-slim digest (a change of the frozen
+versions.env, to be documented).

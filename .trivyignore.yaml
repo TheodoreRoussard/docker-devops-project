@@ -6,16 +6,27 @@
 vulnerabilities:
   - id: CVE-2026-84782
     statement: "OpenSSL loaded by Python _ssl but no TLS in the API; rebuild on next approved base (TD05 H1)"
-    expired_at: 2026-12-15
+    expired_at: 2026-12-31
   - id: CVE-2026-109518
     statement: "apt never runs: read-only root, no root process, no route out (TD05 H3)"
-    expired_at: 2026-12-15
+    expired_at: 2026-12-31
   - id: CVE-2026-85091
     statement: "zlib loaded, the API does not decompress client input (TD05 other HIGH)"
-    expired_at: 2026-12-15
+    expired_at: 2026-12-31
   - id: CVE-2026-124851
     statement: "libzstd not on the request path (TD05 other HIGH)"
-    expired_at: 2026-12-15
+    expired_at: 2026-12-31
   - id: CVE-2026-103111
     statement: "libpcre2 not loaded by the API (TD05 other HIGH)"
-    expired_at: 2026-12-15
+    expired_at: 2026-12-31
+  # Added 2026-12-14 (use case release 0.4.0): new fixed HIGH published after
+  # the TD05 triage. Accepted by the team until the base image is rebuilt.
+  - id: CVE-2026-136270
+    statement: "glibc AT_SECURE privilege escalation: needs a setuid program; no-new-privileges, non-root uid 10001 and cap_drop ALL block it (use case triage)"
+    expired_at: 2026-12-31
+  - id: CVE-2026-107494
+    statement: "OpenSSL QUIC denial of service: the API serves plain HTTP behind the proxy, no TLS and no QUIC (use case triage)"
+    expired_at: 2026-12-31
+  - id: CVE-2026-124709
+    statement: "OpenSSL QUIC memory leak: no QUIC in the API (use case triage)"
+    expired_at: 2026-12-31
