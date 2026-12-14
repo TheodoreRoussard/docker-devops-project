@@ -6,7 +6,7 @@ import uuid
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import BadRequest, HTTPException
 
-from . import database
+from . import database, journal
 from .config import Settings
 from .logging_config import configure_logging
 
@@ -90,6 +90,41 @@ def create_app(settings: Settings | None = None) -> Flask:
         if item is None:
             return jsonify(error="not_found"), 404
         return jsonify(item)
+
+    @app.post("/api/decisions")
+    def record_decision():
+        try:
+            decision = journal.validate_decision(request.get_json(silent=False))
+        except journal.DecisionError as error:
+            raise BadRequest(str(error)) from error
+        stored = database.append_decision(settings, decision)
+        app.logger.info(
+            "decision_recorded",
+            extra={"event": "decision_recorded", "request_id": g.request_id},
+        )
+        return jsonify(journal.to_json(stored)), 201
+
+    @app.get("/api/decisions")
+    def list_decisions():
+        return jsonify(decisions=[journal.to_json(d) for d in database.list_decisions(settings)])
+
+    @app.get("/api/decisions/<int:decision_id>")
+    def get_decision(decision_id: int):
+        decision = database.get_decision(settings, decision_id)
+        if decision is None:
+            return jsonify(error="not_found"), 404
+        return jsonify(journal.to_json(decision))
+
+    @app.get("/api/decisions/verify")
+    def verify_decisions():
+        result = journal.verify_chain(database.all_decisions(settings))
+        if result["status"] != "ok":
+            app.logger.warning(
+                "journal_chain_broken",
+                extra={"event": "journal_chain_broken", "request_id": g.request_id},
+            )
+            return jsonify(result), 409
+        return jsonify(result)
 
     @app.errorhandler(BadRequest)
     def bad_request(error: BadRequest):
