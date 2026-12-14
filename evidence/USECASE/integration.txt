@@ -1,0 +1,18 @@
+2026-12-14T19:50:19Z docker 28.0.4 git 45f661e
+2026-12-14T19:50:21Z PASS image built from the working tree
+2026-12-14T19:50:23Z PASS PostgreSQL ready (no host port)
+2026-12-14T19:50:25Z PASS API ready on 127.0.0.1:18080
+#1    BUY   18 AAPL     @ 193.401    prev 00000000… hash 16d21832…
+#2    BUY    7 BTC-USD  @ 62079.7    prev 16d21832… hash fcac6c4e…
+#3    SELL   2 TSLA     @ 240.492    prev fcac6c4e… hash 6c48eb9e…
+#4    BUY   39 BTC-USD  @ 61353.8    prev 6c48eb9e… hash 1afc700a…
+#5    BUY   42 TSLA     @ 249.067    prev 1afc700a… hash 72ab4122…
+verify -> HTTP 200 {"entries_checked": 5, "last_hash": "72ab4122d70d987ce03ec39e44ae6e8474bdfb2ace0e0cb715b3ebd4ab85faae", "status": "ok"}
+2026-12-14T19:50:26Z PASS 5 synthetic decisions recorded and chain verified
+2026-12-14T19:50:26Z PASS verify -> 200 {"entries_checked":5,"last_hash":"72ab4122d70d987ce03ec39e44ae6e8474bdfb2ace0e0cb715b3ebd4ab85faae","status":"ok"}
+2026-12-14T19:50:26Z PASS backup taken: 3316 bytes, sha256 0be2bb293d4db6128e4c8cc81911e82d698701dbf9052dc769628f4cb9eea7c7
+2026-12-14T19:50:26Z PASS tampered row 3 detected -> 409 {"broken_at":3,"entries_checked":2,"reason":"entry_hash does not match the content (row edited)","status":"broken"}
+2026-12-14T19:50:29Z PASS fresh restore database ready
+2026-12-14T19:50:29Z PASS backup checksum verified before restore
+2026-12-14T19:50:31Z PASS restored copy verifies -> 200 {"entries_checked":5,"last_hash":"72ab4122d70d987ce03ec39e44ae6e8474bdfb2ace0e0cb715b3ebd4ab85faae","status":"ok"}
+2026-12-14T19:50:31Z RESULT PASS
