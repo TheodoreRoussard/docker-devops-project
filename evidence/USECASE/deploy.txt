@@ -1,0 +1,12 @@
+2026-12-14T21:07:36Z before: ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+2026-12-14T21:07:37Z deploy start candidate=ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3 previous=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+ Container docker-delivery-delivery-api-1  Recreate
+ Container docker-delivery-delivery-api-1  Recreated
+ Container docker-delivery-delivery-api-1  Starting
+ Container docker-delivery-delivery-api-1  Started
+ Container docker-delivery-delivery-api-1  Waiting
+ Container docker-delivery-delivery-api-1  Healthy
+PASS: liveness, readiness, and release-identity checks succeeded
+verified: ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3 (revision 277b23739d634f3d02ba38e72cfcef34eaaf1e96)
+2026-12-14T21:07:49Z deploy success current=ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3 previous=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+exit_code=0

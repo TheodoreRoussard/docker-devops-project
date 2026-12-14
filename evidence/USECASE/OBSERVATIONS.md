@@ -42,8 +42,8 @@ Every object labelled course.lab=usecase-journal and the test image were removed
    checkpoints.
 4. The table is created on first use by the API, not by a migration tool. It is never altered or dropped, so a
    rollback to P (which ignores the table) is safe.
-5. Not yet released: the release of this commit goes through the TD6 flow (CI candidate, written approval of its
-   exact digest by my partner, deploy.sh, smoke and regression). Until then the running API is still P.
+5. Released through the TD6 flow on 2026-12-14 (see the deployment section below): a rollback to P stays possible
+   with rollback.sh, and P simply ignores the decisions table.
 6. Integration images are linux/amd64 emulated on Apple silicon, like the rest of the course.
 
 --- CI release of the use case (scan gate) ---
@@ -63,4 +63,25 @@ exceptions. The release artifact (ci/) passes shasum -a 256 --check for its 5 fi
 ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3
 (git_sha 277b2373..., version 0.4.0). The GitHub repository was renamed, so the package path changed from
 project_starter to docker-devops-project. This candidate is NOT deployed: deploying it needs the written approval of
-this exact digest by my partner (TD6 flow), which does not exist yet. The running API is still P.
+this exact digest by my partner (TD6 flow); see the deployment section below.
+
+--- Approval and deployment of the use case release ---
+
+Evidence: APPROVAL.md, deploy-denied.txt, deploy.txt, after-smoke.txt, after-regression.txt, runtime-contract.txt,
+live-journal.txt
+Approval: my partner (not the deployer) reviewed the files and filled APPROVAL.md on my computer: decision=APPROVED
+for exactly the candidate digest, source_sha 277b2373..., the run URL and previous=P. His decided_at_utc is written
+"2026-12-14-21h54", which is local Paris time (20:54Z), not the requested UTC format; I did not edit his record.
+Before deploying, grep -Fx found the exact candidate, source_sha and decision=APPROVED lines.
+First attempt (deploy-denied.txt, 20:56:28Z): GHCR refused the pull ("denied") because my read token had been
+deleted after TD6. deploy.sh recovered by itself: it recreated the API on P, passed its checks and left the state on
+P (exit_code=1). This is a real, unplanned failed deployment that left a known-good release.
+After a new short-lived read:packages login (typed in my own terminal, never stored in a file or in evidence):
+deploy.sh D2 ended at 21:07:49Z with exit 0, current=D2, previous=P. /version gives git_sha 277b2373... and version
+0.4.0. smoke.sh passes, regression.sh with the D2 image passes (exit 0, item created and kept after an API
+recreation) and verify_runtime_contract.sh passes (exit 0): the hardening is unchanged.
+Live journal (live-journal.txt, 21:08Z): through the proxy on 127.0.0.1:8080, the simulator recorded 5 synthetic
+decisions (ids 1-5, first prev_hash = 64 zeros) and /api/decisions/verify returned 200 with 5 entries checked. The
+decisions table was created on first use in the existing pgdata volume; the items table was not touched. The
+tampering test is NOT run on this live journal (it would break it for good): it is proven on the disposable stack
+(integration.txt).

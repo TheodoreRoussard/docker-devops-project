@@ -1,0 +1,50 @@
+2026-12-14T21:08:00Z
+PASS  proxy bound to 127.0.0.1:8080 only
+PASS  delivery-api has no host port
+PASS  postgres has no host port
+PASS  postgres reachable only on the internal data network
+PASS  data network is internal
+PASS  delivery-api uses POSTGRES_PASSWORD_FILE
+PASS  delivery-api has no POSTGRES_PASSWORD value in its environment
+PASS  delivery-api mounts the secret read-only
+PASS  postgres uses POSTGRES_PASSWORD_FILE
+PASS  postgres has no POSTGRES_PASSWORD value in its environment
+PASS  postgres mounts the secret read-only
+PASS  proxy has no secret mount
+PASS  API process can read the password file
+PASS  delivery-api memory limit set
+PASS  delivery-api CPU limit set
+PASS  delivery-api pids limit set
+PASS  proxy memory limit set
+PASS  proxy CPU limit set
+PASS  proxy pids limit set
+PASS  postgres memory limit set
+PASS  postgres CPU limit set
+PASS  postgres pids limit set
+PASS  delivery-api drops ALL capabilities
+PASS  delivery-api sets no-new-privileges
+PASS  delivery-api is not privileged
+PASS  delivery-api does not mount the Docker socket
+PASS  delivery-api PID 1 is not root
+PASS  delivery-api PID 1 has no effective capabilities
+PASS  delivery-api PID 1 runs under a seccomp filter
+PASS  proxy drops ALL capabilities
+PASS  proxy sets no-new-privileges
+PASS  proxy is not privileged
+PASS  proxy does not mount the Docker socket
+PASS  proxy PID 1 is not root
+PASS  proxy PID 1 has no effective capabilities
+PASS  proxy PID 1 runs under a seccomp filter
+PASS  postgres drops ALL capabilities
+PASS  postgres sets no-new-privileges
+PASS  postgres is not privileged
+PASS  postgres does not mount the Docker socket
+PASS  postgres PID 1 is not root
+PASS  postgres PID 1 has no effective capabilities
+PASS  postgres PID 1 runs under a seccomp filter
+PASS  delivery-api root filesystem is read-only
+PASS  proxy root filesystem is read-only
+PASS  API runs as uid 10001
+PASS  postgres data volume is the only writable persistent mount
+PASS: runtime contract (exposure, file secret, resources, hardening)
+exit_code=0

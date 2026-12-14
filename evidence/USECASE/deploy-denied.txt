@@ -1,0 +1,15 @@
+2026-12-14T20:56:28Z before: ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+2026-12-14T20:56:28Z deploy start candidate=ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3 previous=ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+Error response from daemon: Get "https://ghcr.io/v2/theodoreroussard/docker-devops-project/delivery-api/manifests/sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3": denied: denied
+2026-12-14T20:56:29Z deploy FAILED for ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3: recovering to ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1
+ Container docker-delivery-delivery-api-1  Recreate
+ Container docker-delivery-delivery-api-1  Recreated
+ Container docker-delivery-delivery-api-1  Starting
+ Container docker-delivery-delivery-api-1  Started
+ Container docker-delivery-delivery-api-1  Waiting
+ Container docker-delivery-delivery-api-1  Healthy
+PASS: liveness, readiness, and release-identity checks succeeded
+verified: ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1 (revision 349fab97cd4997be6a1544714252641c3080eb92)
+2026-12-14T20:56:38Z recovered: current remains ghcr.io/theodoreroussard/project_starter/delivery-api@sha256:8549e96b3464a06a7077a9f85a0dc65014803e6a5bcf4676fcf39b05cfcd87b1; candidate ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3 rejected
+exit_code=1
+2026-12-14T20:56:38Z after
