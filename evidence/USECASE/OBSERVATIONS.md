@@ -54,7 +54,13 @@ exit 1: 8 fixed HIGH published after the TD05 triage, in the frozen Debian base 
   It needs a setuid program; no-new-privileges, the non-root uid 10001 and cap_drop ALL block that path.
 - OpenSSL CVE-2026-107494 and CVE-2026-124709 (openssl, libssl3t64, openssl-provider-legacy 3.5.7, fixed in 3.5.10):
   QUIC denial of service. The API serves plain HTTP behind the proxy, with no TLS and no QUIC.
-Team decision: accept them, dated, in .trivyignore.yaml until 2026-12-31. The 5 TD05 exceptions, which expired on
+Team decision: accept them, dated, in .trivyignore.yaml until 2026-12-31. The 5 TD05 exceptions, which were due to expire on
 2026-12-15, were renewed to the same date so the gate stays replayable during review. Residual risk: these packages
 stay vulnerable in the image until the base is rebuilt on a newer python:3.12-slim digest (a change of the frozen
 versions.env, to be documented).
+Second run 49379007551 (2026-12-14T20:00Z, head 277b237): the 4 jobs succeed and the gate exits 0 with the dated
+exceptions. The release artifact (ci/) passes shasum -a 256 --check for its 5 files. Candidate:
+ghcr.io/theodoreroussard/docker-devops-project/delivery-api@sha256:343d4a023036a0c79a58885e08f32d55050f0ac4f4e5656ed23e130cb4668aa3
+(git_sha 277b2373..., version 0.4.0). The GitHub repository was renamed, so the package path changed from
+project_starter to docker-devops-project. This candidate is NOT deployed: deploying it needs the written approval of
+this exact digest by my partner (TD6 flow), which does not exist yet. The running API is still P.
